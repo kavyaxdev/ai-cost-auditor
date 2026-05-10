@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # ai-cost-auditor
 =======
 # AI Cost Auditor
@@ -16,9 +15,9 @@ Decisions and trade-offs
 - Uses a small local pricing catalog (`data/pricing.ts`) rather than live scraping to keep results reproducible.
 - Public reports are redacted and intended to be safe for sharing.
 
-Deployed URL: (add your deployment URL here)
+Deployed URL: http://localhost:3000
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
->>>>>>> 3a83d47 (Initial commit: AI Cost Auditor app with Supabase, audit engine, and public reports)
+(Initial commit: AI Cost Auditor app with Supabase, audit engine, and public reports)
 
 AI Cost Auditor is a Next.js app that helps teams estimate AI tooling spend, detect waste, and generate shareable audit reports.
 
