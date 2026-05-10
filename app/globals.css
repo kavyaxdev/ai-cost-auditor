@@ -24,3 +24,30 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Simple helper classes used by the scaffolded pages */
+.input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.btn-primary {
+  background: #111827;
+  color: white;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+@media print {
+  .btn-primary, .btn-outline { display: none; }
+}
