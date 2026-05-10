@@ -1,9 +1,10 @@
 import React from "react";
-import supabaseAdmin from "../../../lib/supabase-server";
+import { getSupabaseAdmin } from "../../../lib/supabase-server";
 
 export default async function SubmissionsPage() {
   let rows: any[] = [];
   try {
+    const supabaseAdmin = getSupabaseAdmin();
     const { data, error } = await supabaseAdmin
       .from("submissions")
       .select("id, payload, created_at")

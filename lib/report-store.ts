@@ -1,4 +1,4 @@
-import supabaseAdmin from "./supabase-server";
+import { getSupabaseAdmin } from "./supabase-server";
 
 export interface PublicReportRecord {
   id: string;
@@ -8,6 +8,7 @@ export interface PublicReportRecord {
 }
 
 export async function getReportById(id: string): Promise<PublicReportRecord | null> {
+  const supabaseAdmin = getSupabaseAdmin();
   const { data, error } = await supabaseAdmin
     .from("reports")
     .select("id, email, payload, created_at")

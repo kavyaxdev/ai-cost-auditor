@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
-import supabaseAdmin from "../../../lib/supabase-server";
+import { getSupabaseAdmin } from "../../../lib/supabase-server";
 
 export async function POST(req: Request) {
   try {
+    const supabaseAdmin = getSupabaseAdmin();
     const body = await req.json();
 
     // Store the whole payload as JSON in the `submissions` table under `payload`.
@@ -10,7 +11,7 @@ export async function POST(req: Request) {
       payload: body,
     };
 
-    const { data, error } = await supabaseAdmin.from("submissions").insert(payload).select().single();
+    const { data, error } = await supabaseAdmin.from("submissions").insert(payload as any).select().single();
 
     if (error) {
       return NextResponse.json({ error: error.message }, { status: 500 });

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import supabaseAdmin from "../../../lib/supabase-server";
+import { getSupabaseAdmin } from "../../../lib/supabase-server";
 
 type LeadPayload = {
   email: string;
@@ -12,6 +12,7 @@ type LeadPayload = {
 
 export async function POST(req: Request) {
   try {
+    const supabaseAdmin = getSupabaseAdmin();
     const body: LeadPayload = await req.json();
 
     // simple honeypot
@@ -60,7 +61,7 @@ export async function POST(req: Request) {
       ip,
     };
 
-    const { error: insertError } = await supabaseAdmin.from("leads").insert(insert);
+    const { error: insertError } = await supabaseAdmin.from("leads").insert(insert as any);
     if (insertError) {
       // still continue to attempt to send email, but return error
       return NextResponse.json({ error: insertError.message }, { status: 500 });
